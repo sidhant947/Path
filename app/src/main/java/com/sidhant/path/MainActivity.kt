@@ -124,10 +124,11 @@ class MainActivity : ComponentActivity() {
                                 TodayScreen(
                                     todaySteps = repository.getTodaySteps(),
                                     goal = repository.getCurrentGoal(),
-                                    distanceKm = repository.getDistanceKm(repository.getTodaySteps()),
+                                    distance = repository.getDistance(repository.getTodaySteps()),
                                     calories = repository.getCalories(repository.getTodaySteps()),
                                     activeMinutes = repository.getActiveMinutes(repository.getTodaySteps()),
                                     accentColorName = accentColorName,
+                                    distanceUnit = repository.getDistanceUnit(),
                                     onOpenGoalSetup = { currentScreen = ScreenState.GOAL_SETUP },
                                     onNavigateToStats = { currentTab = MainTab.STATS }
                                 )
@@ -147,8 +148,9 @@ class MainActivity : ComponentActivity() {
                                     pbStepsDate = repository.getPbStepsDate(),
                                     pbStreak = repository.getPbStreak(),
                                     lifetimeSteps = repository.getLifetimeSteps(),
-                                    totalDistanceKm = repository.getDistanceKm(repository.getLifetimeSteps()),
+                                    totalDistance = repository.getDistance(repository.getLifetimeSteps()),
                                     accentColorName = accentColorName,
+                                    distanceUnit = repository.getDistanceUnit(),
                                     onOpenSettings = { currentScreen = ScreenState.SETTINGS },
                                     onNavigateToToday = { currentTab = MainTab.TODAY }
                                 )

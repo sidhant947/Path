@@ -92,10 +92,11 @@ class WaveFillShape(
 fun TodayScreen(
     todaySteps: Int,
     goal: Int,
-    distanceKm: Float,
+    distance: Float,
     calories: Float,
     activeMinutes: Float,
     accentColorName: String,
+    distanceUnit: String = "km",
     onOpenGoalSetup: () -> Unit,
     onNavigateToStats: () -> Unit
 ) {
@@ -136,10 +137,11 @@ fun TodayScreen(
         TodayForegroundContent(
             todaySteps = todaySteps,
             goal = goal,
-            distanceKm = distanceKm,
+            distance = distance,
             calories = calories,
             activeMinutes = activeMinutes,
             textColor = defaultTextColor,
+            distanceUnit = distanceUnit,
             onOpenGoalSetup = onOpenGoalSetup,
             onNavigateToStats = onNavigateToStats
         )
@@ -155,10 +157,11 @@ fun TodayScreen(
             TodayForegroundContent(
                 todaySteps = todaySteps,
                 goal = goal,
-                distanceKm = distanceKm,
+                distance = distance,
                 calories = calories,
                 activeMinutes = activeMinutes,
                 textColor = MaterialTheme.colorScheme.onPrimary,
+                distanceUnit = distanceUnit,
                 onOpenGoalSetup = onOpenGoalSetup,
                 onNavigateToStats = onNavigateToStats
             )
@@ -170,10 +173,11 @@ fun TodayScreen(
 private fun TodayForegroundContent(
     todaySteps: Int,
     goal: Int,
-    distanceKm: Float,
+    distance: Float,
     calories: Float,
     activeMinutes: Float,
     textColor: Color,
+    distanceUnit: String = "km",
     onOpenGoalSetup: () -> Unit,
     onNavigateToStats: () -> Unit
 ) {
@@ -266,7 +270,10 @@ private fun TodayForegroundContent(
         ) {
             MetricItem(
                 icon = Icons.Rounded.Straighten,
-                value = stringResource(R.string.format_km, String.format(Locale.getDefault(), "%.2f", distanceKm)),
+                value = stringResource(
+                    if (distanceUnit == "mi") R.string.format_mi else R.string.format_km,
+                    String.format(Locale.getDefault(), "%.2f", distance)
+                ),
                 label = stringResource(R.string.label_distance),
                 color = textColor
             )

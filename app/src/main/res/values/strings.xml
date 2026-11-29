@@ -12,6 +12,11 @@
     <string name="label_calories">CALORIES</string>
     <string name="label_active">ACTIVE</string>
     <string name="format_km">%s km</string>
+    <string name="format_mi">%s mi</string>
+    <string name="section_units">UNITS</string>
+    <string name="label_distance_unit">DISTANCE UNIT</string>
+    <string name="unit_km">KM</string>
+    <string name="unit_mi">MILES</string>
     <string name="format_kcal">%d kcal</string>
     <string name="format_active_minutes">%dm</string>
 

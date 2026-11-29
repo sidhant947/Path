@@ -202,6 +202,14 @@ class StepRepository(private val context: Context) {
         return false
     }
 
+    fun getDistanceUnit(): String = prefs.getString("distance_unit", "km") ?: "km"
+    fun setDistanceUnit(unit: String) = prefs.edit().putString("distance_unit", unit).apply()
+
+    fun getDistance(steps: Int): Float {
+        val km = getDistanceKm(steps)
+        return if (getDistanceUnit() == "mi") km * 0.621371f else km
+    }
+
     fun getDistanceKm(steps: Int): Float {
         return (steps * 0.705f) / 1000.0f
     }

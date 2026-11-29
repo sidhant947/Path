@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.DeveloperMode
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Radar
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -95,6 +96,7 @@ fun SettingsScreen(
     var weekendGoalText by remember { mutableStateOf(repository.getGoalWeekend().toString()) }
 
     var motionSensitivity by remember { mutableStateOf(repository.getMotionSensitivity()) }
+    var selectedDistanceUnit by remember { mutableStateOf(repository.getDistanceUnit()) }
 
     val healthConnectManager = remember { HealthConnectManager(context) }
     val isHcAvailable = remember { healthConnectManager.isNativeAndroid14Available() }
@@ -181,6 +183,7 @@ fun SettingsScreen(
                 flexibleGoals = repository.isFlexibleGoalsEnabled()
                 weekdayGoalText = repository.getGoalWeekday().toString()
                 weekendGoalText = repository.getGoalWeekend().toString()
+                selectedDistanceUnit = repository.getDistanceUnit()
                 motionSensitivity = repository.getMotionSensitivity()
                 healthConnectEnabled = repository.isHealthConnectEnabled()
                 healthConnectCaloriesEnabled = repository.isHealthConnectCaloriesEnabled()
@@ -495,6 +498,61 @@ fun SettingsScreen(
                                         repository.setGoalWeekend(it.toIntOrNull() ?: 6000)
                                     },
                                     modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            SectionHeader(stringResource(R.string.section_units), Icons.Rounded.Straighten, currentAccentColor)
+            Spacer(modifier = Modifier.height(12.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(cardColor, shape = RoundedCornerShape(20.dp))
+                    .padding(16.dp)
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.label_distance_unit),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = SpaceGroteskFontFamily,
+                        color = Color.Gray,
+                        letterSpacing = 1.0.sp
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        listOf(
+                            "km" to R.string.unit_km,
+                            "mi" to R.string.unit_mi
+                        ).forEach { (unit, stringRes) ->
+                            val selected = selectedDistanceUnit == unit
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(horizontal = 4.dp)
+                                    .background(
+                                        color = if (selected) currentAccentColor else MaterialTheme.colorScheme.surfaceVariant,
+                                        shape = RoundedCornerShape(12.dp)
+                                    )
+                                    .clickable {
+                                        selectedDistanceUnit = unit
+                                        repository.setDistanceUnit(unit)
+                                        onThemeOrAccentChanged()
+                                    }
+                                    .padding(vertical = 12.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = stringResource(stringRes),
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = SpaceGroteskFontFamily,
+                                    color = if (selected) Color.Black else primaryTextColor
                                 )
                             }
                         }

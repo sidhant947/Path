@@ -71,8 +71,9 @@ fun StatsScreen(
     pbStepsDate: String,
     pbStreak: Int,
     lifetimeSteps: Int,
-    totalDistanceKm: Float,
+    totalDistance: Float,
     accentColorName: String,
+    distanceUnit: String = "km",
     onOpenSettings: () -> Unit,
     onNavigateToToday: () -> Unit
 ) {
@@ -156,10 +157,11 @@ fun StatsScreen(
                 pbStepsDate = pbStepsDate,
                 pbStreak = pbStreak,
                 lifetimeSteps = lifetimeSteps,
-                totalDistanceKm = totalDistanceKm,
+                totalDistance = totalDistance,
                 cardBg = cardBg,
                 textColor = textColor,
-                accentColor = accentColor
+                accentColor = accentColor,
+                distanceUnit = distanceUnit
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -662,10 +664,11 @@ private fun AchievementsSection(
     pbStepsDate: String,
     pbStreak: Int,
     lifetimeSteps: Int,
-    totalDistanceKm: Float,
+    totalDistance: Float,
     cardBg: Color,
     textColor: Color,
-    accentColor: Color
+    accentColor: Color,
+    distanceUnit: String = "km"
 ) {
     Box(
         modifier = Modifier
@@ -718,7 +721,10 @@ private fun AchievementsSection(
                 Spacer(modifier = Modifier.width(8.dp))
                 AchievementCard(
                     label = stringResource(R.string.label_total_distance),
-                    value = stringResource(R.string.format_km, String.format(Locale.getDefault(), "%.1f", totalDistanceKm)),
+                    value = stringResource(
+                        if (distanceUnit == "mi") R.string.format_mi else R.string.format_km,
+                        String.format(Locale.getDefault(), "%.1f", totalDistance)
+                    ),
                     sub = "",
                     icon = Icons.Rounded.Map,
                     iconTint = Color(0xFF2196F3),
