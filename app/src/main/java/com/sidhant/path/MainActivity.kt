@@ -7,12 +7,13 @@ import android.content.ServiceConnection
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.sidhant.path.data.StepRepository
 import com.sidhant.path.service.StepTrackingService
@@ -33,7 +34,7 @@ import androidx.activity.compose.BackHandler
 enum class ScreenState { WELCOME, ONBOARDING, GOAL_SETUP, MAIN, SETTINGS }
 enum class MainTab { TODAY, STATS }
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     private lateinit var repository: StepRepository
     private var trackingService: StepTrackingService? = null
@@ -71,7 +72,7 @@ class MainActivity : ComponentActivity() {
             var themeMode by remember { mutableStateOf(repository.getThemeMode()) }
             var accentColorName by remember { mutableStateOf(repository.getAccentColorName()) }
 
-            var currentScreen by remember {
+            var currentScreen by rememberSaveable {
                 mutableStateOf(
                     if (!repository.isOnboardingComplete()) ScreenState.WELCOME
                     else ScreenState.MAIN

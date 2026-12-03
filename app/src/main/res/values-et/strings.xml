@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_today">Täna</string>
+    <string name="tab_stats">Statistika</string>
+    <string name="label_achieved">ARHIVEERITUD</string>
+    <string name="label_remaining">JÄÄNUD ON</string>
+    <string name="label_goal">EESMÄRK</string>
+    <string name="label_daily_steps">Samme päevas</string>
+    <string name="label_distance">VAHEMAA</string>
+    <string name="label_calories">KALOREID</string>
+    <string name="label_active">AKTIIVNE</string>
+    <string name="format_km">%s km</string>
+    <string name="format_kcal">%d kcal</string>
+    <string name="format_active_minutes">%d min</string>
+    <string name="welcome_title">Tere tulemast, see on Path</string>
+    <string name="welcome_description">Sinu isiklik sammulugeja, mis aitab sul saavutada oma igapäevaseid eesmärke ja püsida toimekana.</string>
+    <string name="btn_get_started">ALUSTAME</string>
+</resources>

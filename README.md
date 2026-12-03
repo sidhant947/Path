@@ -14,3 +14,8 @@ Get the latest version of Path from your preferred source:
 *   **Google Play Store**: [Download from Google Play Store](https://play.google.com/store/apps/details?id=com.sidhant.path)
 
 [![IzzyOnDroid Yearly Downloads](https://img.shields.io/badge/dynamic/json?url=https://dlstats.izzyondroid.org/iod-stats-collector/stats/basic/yearly/rolling.json&query=$.['com.sidhant.path']&label=IzzyOnDroid%20yearly%20downloads)](https://apt.izzysoft.de/packages/com.sidhant.path)
+
+
+## Translations
+
+Translations are handled via Weblate - [Help in Translations](https://hosted.weblate.org/projects/path/path/)

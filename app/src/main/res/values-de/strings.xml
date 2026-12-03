@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_today">Heute</string>
+    <string name="tab_stats">Statistiken</string>
+    <string name="label_achieved">ERREICHT</string>
+    <string name="label_remaining">VERBLEIBEND</string>
+    <string name="label_goal">ZIEL</string>
+    <string name="label_daily_steps">Tägliche Schritte</string>
+    <string name="label_distance">DISTANZ</string>
+    <string name="label_calories">KALORIEN</string>
+    <string name="label_active">AKTIV</string>
+    <string name="format_km">%s km</string>
+    <string name="format_kcal">%d kcal</string>
+    <string name="format_active_minutes">%dm</string>
+    <string name="welcome_title">Willkommen bei Path</string>
+    <string name="welcome_description">Dein persönlicher Schrittzähler, der dir hilft, deine täglichen Ziele zu erreichen und aktiv zu bleiben.</string>
+    <string name="btn_get_started">ERSTE SCHRITTE</string>
+    <string name="onboarding_activity_title">Zugang zu Aktivitäten</string>
+    <string name="onboarding_activity_desc">Path benötigt die Aktivitätserkennung, um Ihre Schritte genau zu erfassen und Ihnen dabei zu helfen, Ihre Fitnessziele zu erreichen.</string>
+    <string name="btn_grant_access">ZUGANG GEWÄHREN</string>
+    <string name="onboarding_battery_title">Uneingeschränkter Zugang</string>
+    <string name="onboarding_battery_desc">Um Schritte auch dann zu zählen, wenn die App geschlossen ist, deaktivieren Sie bitte die Akkuoptimierung für Path.</string>
+    <string name="btn_remove_restrictions">EINSCHRÄNKUNGEN ENTFERNEN</string>
+    <string name="onboarding_notification_title">Bleiben Sie auf dem Laufenden</string>
+    <string name="onboarding_notification_desc">Erhalte in deiner Benachrichtigungsleiste Echtzeit-Updates zu deiner Schrittzahl, damit du immer über deinen Fortschritt informiert bist.</string>
+    <string name="btn_enable_notifications">BENACHRICHTIGUNGEN AKTIVIEREN</string>
+</resources>

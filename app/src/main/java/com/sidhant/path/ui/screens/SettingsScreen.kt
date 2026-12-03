@@ -1,7 +1,10 @@
 package com.sidhant.path.ui.screens
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import org.xmlpull.v1.XmlPullParser
+import java.util.Locale
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,14 +29,19 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBackIos
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.DeveloperMode
 import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.core.os.LocaleListCompat
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,6 +78,7 @@ import androidx.health.connect.client.PermissionController
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.sidhant.path.health.HealthConnectManager
 import com.sidhant.path.data.StepRepository
@@ -436,6 +445,85 @@ fun SettingsScreen(
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = SpaceGroteskFontFamily,
                                     color = if (selected) Color.Black else primaryTextColor
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Text(
+                        text = stringResource(R.string.label_language),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = SpaceGroteskFontFamily,
+                        color = Color.Gray,
+                        letterSpacing = 1.0.sp
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    val systemDefaultLabel = stringResource(R.string.language_system)
+                    val languageOptions = remember(systemDefaultLabel) {
+                        getSupportedLanguageOptions(context, systemDefaultLabel)
+                    }
+                    val currentLocaleTag = AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag() ?: ""
+                    val currentLanguageLabel = languageOptions.firstOrNull { it.first == currentLocaleTag }?.second
+                        ?: systemDefaultLabel
+                    var languageMenuExpanded by remember { mutableStateOf(false) }
+
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    color = MaterialTheme.colorScheme.surfaceVariant,
+                                    shape = RoundedCornerShape(12.dp)
+                                )
+                                .clickable { languageMenuExpanded = true }
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = currentLanguageLabel,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = SpaceGroteskFontFamily,
+                                color = primaryTextColor
+                            )
+                            Icon(
+                                imageVector = Icons.Rounded.KeyboardArrowDown,
+                                contentDescription = null,
+                                tint = primaryTextColor
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = languageMenuExpanded,
+                            onDismissRequest = { languageMenuExpanded = false }
+                        ) {
+                            languageOptions.forEach { (tag, label) ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = label,
+                                            fontFamily = SpaceGroteskFontFamily,
+                                            fontWeight = if (tag == currentLocaleTag) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    onClick = {
+                                        languageMenuExpanded = false
+                                        if (tag != currentLocaleTag) {
+                                            val locales = if (tag.isEmpty()) {
+                                                LocaleListCompat.getEmptyLocaleList()
+                                            } else {
+                                                LocaleListCompat.forLanguageTags(tag)
+                                            }
+                                            coroutineScope.launch {
+                                                delay(150)
+                                                AppCompatDelegate.setApplicationLocales(locales)
+                                            }
+                                        }
+                                    }
                                 )
                             }
                         }
@@ -1052,4 +1140,26 @@ private fun DiagnosticItem(device: String, instruction: String, primaryColor: Co
             lineHeight = 16.sp
         )
     }
+}
+
+private fun getSupportedLanguageOptions(context: Context, systemDefaultLabel: String): List<Pair<String, String>> {
+    val options = mutableListOf("" to systemDefaultLabel)
+    val parser = context.resources.getXml(R.xml.locales_config)
+    try {
+        while (parser.next() != XmlPullParser.END_DOCUMENT) {
+            if (parser.eventType == XmlPullParser.START_TAG && parser.name == "locale") {
+                val tag = parser.getAttributeValue("http://schemas.android.com/apk/res/android", "name")
+                if (!tag.isNullOrBlank()) {
+                    val locale = Locale.forLanguageTag(tag)
+                    val label = locale.getDisplayName(locale).replaceFirstChar {
+                        if (it.isLowerCase()) it.titlecase(locale) else it.toString()
+                    }
+                    options.add(tag to label)
+                }
+            }
+        }
+    } finally {
+        parser.close()
+    }
+    return options
 }

@@ -74,6 +74,8 @@
     <string name="theme_system">SYSTEM</string>
     <string name="theme_light">LIGHT</string>
     <string name="theme_dark">DARK</string>
+    <string name="label_language">LANGUAGE</string>
+    <string name="language_system">System default</string>
     <string name="section_daily_targets">DAILY TARGETS</string>
     <string name="label_flexible_daily_goals">FLEXIBLE DAILY GOALS</string>
     <string name="label_weekday_goal">WEEKDAY GOAL</string>
